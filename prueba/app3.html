@@ -74,7 +74,7 @@ section+section{margin-top:32px}
 .fila{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:8px 0;border-bottom:1px solid var(--linea)}
 .fila:last-child{border-bottom:0}
 .fila .q{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;border-radius:12px}
-.fila .q>span,.fila>.tx{flex:1;overflow-wrap:anywhere}
+.fila .q>span:last-child,.fila>.tx{flex:1;overflow-wrap:anywhere}
 .fila b{display:block;font-size:17px;line-height:1.25}
 .fila small{display:block;font-size:15px;line-height:1.3;color:var(--gris);margin-top:1px}
 .fila small em{font-style:normal;color:var(--tinta);font-weight:600}
@@ -462,7 +462,7 @@ function filaPersona(c, ini) {
 const esViaje = x => /viaje|ida|pasaje|flete|taxi|moto|bus|gasolina/i.test(x.que);
 function cadaUno(x) { const v = Object.values(partes(x)), a = Math.max(...v), b = Math.min(...v); return a === b ? plata(a) : plata(b) + ' o ' + plata(a).slice(1); }
 function filaExtra(x) {
-  return `<button class="fila" data-a="extra" data-x="${x.id}"><span class="caja">${ic(esViaje(x) ? 'viaje' : 'canasta')}</span><span class="tx"><b>${h(x.que)}</b><small>${plata(x.monto)} entre ${x.entre.length}, ${x.puso === FONDO ? 'sale de lo recogido' : 'puso ' + h(nombreDe(DB, x.puso))}</small></span><span class="m">${cadaUno(x)}</span></button>`;
+  return `<button class="fila" data-a="extra" data-x="${x.id}"><span class="caja">${ic(esViaje(x) ? 'viaje' : 'canasta')}</span><span class="tx"><b>${h(x.que)}</b><small>${x.entre.length === 1 ? 'Lo paga ' + h(nombreDe(DB, x.entre[0])) : `Entre ${x.entre.length}, a ${cadaUno(x)}`}</small><small>${x.puso === FONDO ? 'Sale de lo recogido' : 'Puso ' + h(nombreDe(DB, x.puso))}</small></span><span class="m">${plata(x.monto)}</span></button>`;
 }
 function plataDe(r, w) {
   const cam = r.cs.some(c => c.viene && (DB.semanas[w.ini].gente[c.p].m)), por = (n, k) => `${nPers(n)}${cam || !n ? '' : ' a ' + plata(w.pr[k])}`, ren = (t, s, m) => `<div class="ren"><span>${t}<small>${s}</small></span><span class="v">${plata(m)}</span></div>`;
