@@ -1,0 +1,20 @@
+{
+  "name": "Cocina: cuentas de la semana",
+  "short_name": "Cocina",
+  "description": "La cuenta de la comida de cada semana, con los viajes y compras extra divididos solo entre quienes los pagan.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "es",
+  "categories": ["finance", "food"],
+  "background_color": "#f4b82e",
+  "theme_color": "#f4b82e",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-borde-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Anotar un extra", "short_name": "Extra", "url": "./?ir=extra", "icons": [{ "src": "icono-192.png", "sizes": "192x192", "type": "image/png" }] }]
+}
