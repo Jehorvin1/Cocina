@@ -455,9 +455,9 @@ ${fuera.length ? `<p class="leg" style="margin-top:16px">No están esta semana</
 ${plataDe(r, w)}</div>`;
 }
 function filaPersona(c, ini) {
-  const antes = saldo(DB, c.p, ini), det = [c.viene ? (c.lava ? 'con lavado' : 'sin lavado') : 'no estuvo', ...(c.extras.length ? [nExt(c.extras.length)] : [])].join(', '); let t;
-  if (c.debe > 0) t = c.paT > 0 ? `<em>Faltan ${plata(c.debe)}</em> de ${plata(c.toca)}` : `<em>${plata(c.debe)}</em>, ${det}`; else if (c.debe < 0) t = `<em>${plata(-c.debe)} a favor</em>`; else t = c.paT > 0 ? `Pagó ${plata(c.paT)}` : c.puT ? 'Al día con lo que puso' : `Al día, ${det}`;
-  return `<div class="fila${reciente === c.p ? ' recien' : ''}"><button class="q" data-a="cuenta" data-p="${c.p}" aria-label="Cuenta de ${h(nombreDe(DB, c.p))}">${plato(c.p, c.debe <= 0)}<span><b>${h(nombreDe(DB, c.p))}</b><small>${t}</small>${antes > 0 ? `<small class="viejo">Debe ${plata(antes)} de otras semanas</small>` : antes < 0 ? `<small>${plata(-antes)} a favor de otras semanas</small>` : ''}</span></button>${c.debe > 0 ? `<button class="pago" data-a="pago" data-p="${c.p}" aria-label="${h(nombreDe(DB, c.p))} ya pagó">Pagó</button>` : ''}</div>`;
+  const antes = saldo(DB, c.p, ini), det = c.viene ? (c.lava ? 'con lavado' : 'sin lavado') : 'solo extras'; let t;
+  if (c.debe > 0) t = c.paT > 0 ? `<em>Faltan ${plata(c.debe)}</em>` : `<em>${plata(c.debe)}</em> ${det}`; else if (c.debe < 0) t = `<em>${plata(-c.debe)} a favor</em>`; else t = c.paT > 0 ? `Pagó ${plata(c.paT)}` : c.puT ? 'Al día con lo que puso' : `Al día, ${det}`;
+  return `<div class="fila${reciente === c.p ? ' recien' : ''}"><button class="q" data-a="cuenta" data-p="${c.p}" aria-label="Cuenta de ${h(nombreDe(DB, c.p))}">${plato(c.p, c.debe <= 0)}<span><b>${h(nombreDe(DB, c.p))}</b><small>${t}</small>${antes > 0 ? `<small class="viejo">Y debe ${plata(antes)} de antes</small>` : antes < 0 ? `<small>${plata(-antes)} a favor de antes</small>` : ''}</span></button>${c.debe > 0 ? `<button class="pago" data-a="pago" data-p="${c.p}" aria-label="${h(nombreDe(DB, c.p))} ya pagó">Pagó</button>` : ''}</div>`;
 }
 const esViaje = x => /viaje|ida|pasaje|flete|taxi|moto|bus|gasolina/i.test(x.que);
 function cadaUno(x) { const v = Object.values(partes(x)), a = Math.max(...v), b = Math.min(...v); return a === b ? plata(a) : plata(b) + ' o ' + plata(a).slice(1); }
