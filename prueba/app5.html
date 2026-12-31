@@ -154,7 +154,7 @@ section+section{margin-top:32px}
 
 .campo{display:block;margin-top:20px}
 .campo>span,.leg{display:block;font-size:15px;color:var(--gris);margin-bottom:8px}
-.leg{margin-top:20px;display:flex;align-items:center;gap:8px}.leg button{margin-left:auto;min-height:32px;padding:0 4px;color:var(--azulT);font-weight:600;font-size:15px}.leg button+button{margin-left:8px}
+.leg{margin-top:20px;display:flex;align-items:center;gap:8px}.leg button{white-space:nowrap;margin-left:auto;min-height:32px;padding:0 4px;color:var(--azulT);font-weight:600;font-size:15px}.leg button+button{margin-left:8px}
 .in{display:flex;align-items:center;gap:6px;min-height:56px;padding:0 16px;border-radius:14px;background:var(--op);border:2px solid transparent;font-size:18px}
 .in:focus-within{border-color:var(--azulT)}
 .in input,.in.tex{width:100%;border:0;background:none;outline:0;min-height:52px;padding:0}
@@ -188,6 +188,7 @@ input.in.tex:focus{border-color:var(--azulT)}
 
 /* Hojas que suben */
 dialog{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:480px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);border:0;border-radius:28px 28px 0 0;padding:0;background:var(--papel);color:var(--tinta);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;border-top:4px solid var(--azul)}
+dialog:focus,dialog:focus-visible{outline:none}
 dialog[open]{animation:sube .3s var(--curva)}
 dialog::backdrop{background:var(--velo);animation:vela .2s}
 @keyframes sube{from{transform:translateY(40px);opacity:.4}}
@@ -572,7 +573,7 @@ function hExtra(id) {
   const x = w.extras.find(z => z.id === id), sig = activos().filter(q => q.extras && w.gente[q.id] && w.gente[q.id].viene).map(q => q.id), hoy = hoyIso();
   F = x ? { ...x, entre: [...x.entre], ini } : { ini, que: '', monto: 0, puso: null, entre: [...sig], dia: hoy >= ini && hoy <= mas(ini, 6) ? hoy : ini, t: w.extras.length }; F.siempre = sig; F.cosas = [];
   abre(() => hd(x ? 'Cambiar extra' : 'Viaje o compra extra', 'Semana del ' + rango(ini)) + `<div class="cu"><p class="leg" style="margin-top:4px">¿Qué fue?</p><div class="chis" id="cosas"></div><input class="in tex" style="margin-top:10px" id="que" maxlength="60" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Qué fue" placeholder="Tocá arriba o escribilo" value="${h(F.que)}">
-<p class="leg">¿Cuánto costó en total?</p>${monto('monto', F.monto, 'Cuánto costó')}<p class="leg">¿Quién puso la plata?</p><div class="chis" id="puso"></div><p class="leg">¿Entre quiénes se divide?<button data-a="xtodos">Todos</button><button data-a="xsiempre">Los de siempre</button></p><div class="chis" id="entre"></div><div class="toca" id="toca"></div><p class="err" id="err" role="alert" hidden style="margin:0 0 12px"></p><button class="bt" data-a="guardax">${x ? 'Guardar cambios' : 'Guardar extra'}</button>${x ? `<button class="bt mal" data-a="borrax">Borrar este extra</button>` : ''}</div>`);
+<p class="leg">¿Cuánto costó en total?</p>${monto('monto', F.monto, 'Cuánto costó')}<p class="leg">¿Quién puso la plata?</p><div class="chis" id="puso"></div><p class="leg">¿Quiénes lo pagan?<button data-a="xtodos">Todos</button><button data-a="xsiempre">Los de siempre</button></p><div class="chis" id="entre"></div><div class="toca" id="toca"></div><p class="err" id="err" role="alert" hidden style="margin:0 0 12px"></p><button class="bt" data-a="guardax">${x ? 'Guardar cambios' : 'Guardar extra'}</button>${x ? `<button class="bt mal" data-a="borrax">Borrar este extra</button>` : ''}</div>`);
   pintaExtra();
 }
 function pintaExtra() {
