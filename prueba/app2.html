@@ -149,8 +149,8 @@ section+section{margin-top:32px}
 .chi.mini svg{width:15px;height:15px;stroke-width:2.75}
 .prep .fila{align-items:flex-start;padding:12px 0}
 .prep .fila .tx{padding-top:1px}
-.prep .chis{margin-top:8px}
-.prep .sw{margin-top:7px}
+.prep .chis{margin-top:14px;margin-right:-64px}
+.prep .sw{margin-top:0}
 
 .campo{display:block;margin-top:20px}
 .campo>span,.leg{display:block;font-size:15px;color:var(--gris);margin-bottom:8px}
@@ -691,12 +691,12 @@ addEventListener('storage', e => { if (e.key === LL) { DB = leer(); pinta(); } }
 let diaVisto = hoyIso(); document.addEventListener('visibilitychange', () => { if (!document.hidden && hoyIso() !== diaVisto) { diaVisto = hoyIso(); if (!hoja.open) pinta(); } });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; if (!hoja.open && !($('#nn') && $('#nn').value)) pinta(); });
 addEventListener('appinstalled', () => { instalar = null; pinta(); });
-if ('serviceWorker' in navigator) {
+ponTema(); pinta(); if (/[?&]ir=extra/.test(location.search)) hExtra();
+if (navigator.serviceWorker) {
   const cargo = Date.now(); let toco = false; addEventListener('pointerdown', () => { toco = true; }, { once: true });
   navigator.serviceWorker.addEventListener('message', e => { if (e.data !== 'version-nueva') return; if (!toco && !hoja.open && Date.now() - cargo < 15000) location.reload(); else avisa('Hay una versión nueva de Cocina', 'Actualizar', () => location.reload()); });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }
-ponTema(); pinta(); if (/[?&]ir=extra/.test(location.search)) hExtra();
 </script>
 </body>
 </html>
