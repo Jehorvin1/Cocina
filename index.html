@@ -60,7 +60,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .obj img{display:block;width:100%;height:auto;position:relative}
 .obj:before{content:"";position:absolute;left:12%;right:12%;bottom:-5px;height:16px;border-radius:50%;background:rgba(30,22,0,.34);filter:blur(6px)}
 .obj.platos{width:min(37vw,172px)}
-.con{--hueco:min(39vw,184px)}
+.con{--hueco:min(39vw,184px);min-height:calc(env(safe-area-inset-top,0px) + var(--hueco)*.84 + 74px)}
 
 /* La hoja blanca con orilla azul, como el peltre */
 .hoja{position:relative;z-index:2;flex:1;background:var(--papel);border-radius:28px 28px 0 0;box-shadow:0 -4px 0 var(--azul);padding:24px 20px calc(var(--barra) + env(safe-area-inset-bottom,0px) + 44px)}
@@ -181,8 +181,8 @@ input.in.tex:focus{border-color:var(--azulT)}
 #barra>button{height:var(--barra);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:1;color:var(--gris);border-radius:12px}
 #barra>button svg{width:22px;height:22px}
 #barra>button[aria-current=page]{color:var(--azulT);font-weight:600}
-#barra .mas{justify-content:flex-end;padding-bottom:9px}
-.mas i{position:absolute;top:-22px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--crema),0 0 0 4px var(--papel);transition:transform .12s}
+#barra .mas{position:relative;justify-content:flex-end;padding-bottom:9px}
+.mas i{position:absolute;top:-22px;left:calc(50% - 30px);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--crema),0 0 0 4px var(--papel);transition:transform .12s}
 .mas:active i{transform:scale(.95)}
 #barra .mas svg{width:28px;height:28px;stroke-width:2.5}
 
@@ -261,7 +261,7 @@ const mas = (iso, n) => { const [a, m, d] = iso.split('-').map(Number); return n
 const diaDe = iso => new Date(iso + 'T00:00:00Z').getUTCDay();
 const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const corta = iso => +iso.slice(8) + ' ' + MESES[+iso.slice(5, 7) - 1];
-const rango = (ini, hoy = hoyIso()) => { const f = mas(ini, 6), mismo = ini.slice(5, 7) === f.slice(5, 7); return (mismo ? +ini.slice(8) : corta(ini)) + ' al ' + corta(f) + (f.slice(0, 4) !== hoy.slice(0, 4) && ini.slice(0, 4) !== hoy.slice(0, 4) ? ' ' + f.slice(0, 4) : ''); };
+const rango = (ini, hoy = hoyIso()) => { const f = mas(ini, 6), mismo = ini.slice(5, 7) === f.slice(5, 7); return (mismo ? +ini.slice(8) : corta(ini)) + ' al ' + corta(f) + (Math.abs(dias(hoy, ini)) > 200 ? ' ' + f.slice(0, 4) : ''); };
 const plata = n => (n < 0 ? '−' : '') + '₡' + Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+$)/g, ',');
 const leeMonto = t => { t = String(t || '').toLowerCase(); const n = +t.replace(/\D/g, '').slice(0, 9) || 0; return /mil/.test(t) && n < 1e5 ? n * 1000 : n; };
 const junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + (/^h?i(?![aeouáéóú])/i.test(l.at(-1)) ? ' e ' : ' y ') + l.at(-1);
